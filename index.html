@@ -39,6 +39,16 @@
   dl { margin: 1rem 0 0; }
   dt { font-weight: 700; margin-top: 1rem; }
   dd { margin: 0; max-width: 62ch; }
+  .test { margin: 0 0 4rem; }
+  fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+  legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+  .test label { display: flex; gap: .65rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+  .test input { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; accent-color: var(--acento); }
+  .test button { font: inherit; font-weight: 700; padding: .7rem 1.4rem; border: 0; cursor: pointer;
+                 background: var(--acento); color: var(--fondo); }
+  .test button:focus-visible, .test input:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+  #resultado:not(:empty) { margin-top: 1.5rem; border-top: 2px solid var(--acento); padding-top: 1rem; }
+  #resultado strong { display: block; font-size: 1.5rem; }
   footer { color: var(--suave); font-size: .95rem; padding-bottom: 3rem; }
   @media (min-width: 48rem) {
     .nivel { display: grid; grid-template-columns: 17rem 1fr; gap: 3rem; }
@@ -59,15 +69,41 @@
   </aside>
   <!-- FIN DE TU PRIMER CAMBIO -->
 
+  <section class="test">
+    <h2>¿Qué herramienta te conviene?</h2>
+    <p>Dos preguntas y te digo por cuál empezar.</p>
+    <form id="test">
+      <fieldset>
+        <legend>¿Qué quieres hacer?</legend>
+        <label><input type="radio" name="objetivo" value="ia" required> Probar la inteligencia artificial</label>
+        <label><input type="radio" name="objetivo" value="web" required> Hacer una web sencilla</label>
+        <label><input type="radio" name="objetivo" value="blog" required> Escribir un blog o un boletín</label>
+        <label><input type="radio" name="objetivo" value="tienda" required> Vender por internet</label>
+        <label><input type="radio" name="objetivo" value="automatizar" required> Automatizar tareas</label>
+        <label><input type="radio" name="objetivo" value="vigilar" required> Saber si mi web se cae</label>
+        <label><input type="radio" name="objetivo" value="publicar" required> Publicar varias webs o aplicaciones</label>
+      </fieldset>
+      <fieldset>
+        <legend>¿Hasta dónde quieres llegar?</legend>
+        <label><input type="radio" name="nivel" value="1" required> Solo instalar algo en mi ordenador</label>
+        <label><input type="radio" name="nivel" value="2" required> Aprender a usar Docker</label>
+        <label><input type="radio" name="nivel" value="3" required> Pagar y cuidar un servidor</label>
+        <label><input type="radio" name="nivel" value="4" required> Programar y montarlo todo yo</label>
+      </fieldset>
+      <button type="submit">Ver mi herramienta</button>
+      <div id="resultado" role="status"></div>
+    </form>
+  </section>
+
   <section class="nivel">
     <header><h2>Con tu ordenador</h2><p>Instalas un programa y pruebas. Si algo sale mal, lo desinstalas.</p></header>
     <div>
-      <article class="herramienta">
+      <article class="herramienta" id="ollama">
         <h3><a href="https://github.com/ollama/ollama">Ollama</a></h3>
         <p>Ejecuta modelos de IA en tu propio ordenador. Los modelos pequeños van bien en equipos normales; los grandes piden mucha memoria.</p>
         <p class="licencia">Licencia MIT. Cada modelo tiene además la suya.</p>
       </article>
-      <article class="herramienta">
+      <article class="herramienta" id="hugo">
         <h3><a href="https://github.com/gohugoio/hugo">Hugo</a></h3>
         <p>Convierte textos sencillos en una web completa y rápida. Se maneja escribiendo órdenes en la terminal.</p>
         <p class="licencia">Licencia Apache-2.0</p>
@@ -78,12 +114,12 @@
   <section class="nivel">
     <header><h2>Con Docker</h2><p>Docker arranca programas ya preparados, sin instalar cada pieza a mano.</p></header>
     <div>
-      <article class="herramienta">
+      <article class="herramienta" id="uptime-kuma">
         <h3><a href="https://github.com/louislam/uptime-kuma">Uptime Kuma</a></h3>
         <p>Vigila tus webs y te avisa si dejan de funcionar. Es un buen primer proyecto con Docker.</p>
         <p class="licencia">Licencia MIT</p>
       </article>
-      <article class="herramienta">
+      <article class="herramienta" id="sim">
         <h3><a href="https://github.com/simstudioai/sim">Sim</a></h3>
         <p>Automatiza tareas conectando aplicaciones y agentes de IA.</p>
         <p class="licencia">Licencia Apache-2.0</p>
@@ -94,17 +130,17 @@
   <section class="nivel">
     <header><h2>Con un servidor</h2><p>Necesitas un ordenador encendido siempre en internet. Suele tener un coste mensual y hay que mantenerlo.</p></header>
     <div>
-      <article class="herramienta">
+      <article class="herramienta" id="coolify">
         <h3><a href="https://github.com/coollabsio/coolify">Coolify</a></h3>
         <p>Un panel para publicar webs y aplicaciones en tu servidor. Si vas a tener varias, empieza por este.</p>
         <p class="licencia">Licencia Apache-2.0</p>
       </article>
-      <article class="herramienta">
+      <article class="herramienta" id="ghost">
         <h3><a href="https://github.com/TryGhost/Ghost">Ghost</a></h3>
         <p>Blog, boletín por correo y suscripciones de pago en un mismo sitio.</p>
         <p class="licencia">Licencia MIT</p>
       </article>
-      <article class="herramienta">
+      <article class="herramienta" id="bagisto">
         <h3><a href="https://github.com/bagisto/bagisto">Bagisto</a></h3>
         <p>Tienda online con panel de administración. Está hecha con PHP y Laravel.</p>
         <p class="licencia">Licencia MIT</p>
@@ -115,7 +151,7 @@
   <section class="nivel">
     <header><h2>Sabiendo programar</h2><p>Te da las piezas y tú construyes el resto.</p></header>
     <div>
-      <article class="herramienta">
+      <article class="herramienta" id="saleor">
         <h3><a href="https://github.com/saleor/saleor">Saleor</a></h3>
         <p>El motor de una tienda a medida. Gestiona productos y pedidos, pero la tienda que ve el cliente la creas tú.</p>
         <p class="licencia">Licencia BSD-3</p>
@@ -135,5 +171,42 @@
   </section>
 </main>
 <footer><p>Licencias consultadas en GitHub en diciembre de 2026. Compruébalas antes de usar una herramienta en un negocio.</p></footer>
+<script>
+  // 1. LOS DATOS: qué herramienta va con cada objetivo y qué nivel pide
+  const herramientas = {
+    ia:          { nombre: "Ollama",      nivel: 1 },
+    web:         { nombre: "Hugo",        nivel: 1 },
+    automatizar: { nombre: "Sim",         nivel: 2 },
+    vigilar:     { nombre: "Uptime Kuma", nivel: 2 },
+    blog:        { nombre: "Ghost",       nivel: 3 },
+    tienda:      { nombre: "Bagisto",     nivel: 3 },
+    publicar:    { nombre: "Coolify",     nivel: 3 }
+  };
+  const hacefalta = { 2: "aprender a usar Docker", 3: "tener un servidor" };
+
+  // 2. EL MOMENTO: esto se ejecuta al pulsar el botón
+  document.getElementById("test").addEventListener("submit", function (evento) {
+    evento.preventDefault(); // evita que la página se recargue
+    const respuestas = new FormData(evento.target);
+    const objetivo = respuestas.get("objetivo");
+    const nivel = Number(respuestas.get("nivel"));
+
+    // 3. LA DECISIÓN: "si pasa esto, haz aquello"
+    let elegida = herramientas[objetivo];
+    if (objetivo === "tienda" && nivel === 4) {
+      elegida = { nombre: "Saleor", nivel: 4 };
+    }
+    let consejo = "Encaja con lo que buscas. Puedes empezar ya.";
+    if (elegida.nivel > nivel) {
+      consejo = "Es la indicada, pero antes te hará falta " + hacefalta[elegida.nivel] + ".";
+    }
+
+    // 4. EL RESULTADO: lo escribe en la página
+    const ancla = elegida.nombre.toLowerCase().replace(" ", "-");
+    document.getElementById("resultado").innerHTML =
+      "<strong>" + elegida.nombre + "</strong><p>" + consejo +
+      ' <a href="#' + ancla + '">Ver más sobre ' + elegida.nombre + "</a></p>";
+  });
+</script>
 </body>
 </html>
