@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por dónde empezar con el software libre</title>
+<meta name="description" content="Ocho herramientas libres, ordenadas por lo que cuesta ponerlas en marcha.">
+<style>
+  /* Colores: cambia estos valores y cambia toda la web */
+  :root {
+    color-scheme: light dark;
+    --fondo: #f3f6fa; --texto: #14213a; --suave: #52607a;
+    --linea: #c9d3e2; --acento: #1d4fd7; --nota: #ffe58a; --nota-texto: #2c2500;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #0f1728; --texto: #e8edf7; --suave: #a3b0c8;
+            --linea: #2f3d59; --acento: #8fb0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+         font: 1.0625rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  main, footer { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.03em;
+       max-width: 13em; margin: 4rem 0 1.25rem; text-wrap: balance; }
+  h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+  h3 { font-size: 1.2rem; margin: 0; }
+  p { margin: 0 0 .75rem; max-width: 62ch; }
+  a { color: var(--acento); text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .intro { font-size: 1.2rem; color: var(--suave); }
+  .nota { background: var(--nota); color: var(--nota-texto); padding: 1.25rem 1.5rem;
+          margin: 2.5rem 0 4rem; max-width: 40rem; }
+  .nota p:last-child { margin: 0; }
+  .nivel { border-top: 2px solid var(--texto); padding: 1.25rem 0 3rem; }
+  .nivel > header p { color: var(--suave); }
+  .herramienta { border-top: 1px solid var(--linea); padding: 1.25rem 0; }
+  .herramienta p { margin: .25rem 0; }
+  .licencia { color: var(--suave); font-size: .95rem; }
+  dl { margin: 1rem 0 0; }
+  dt { font-weight: 700; margin-top: 1rem; }
+  dd { margin: 0; max-width: 62ch; }
+  footer { color: var(--suave); font-size: .95rem; padding-bottom: 3rem; }
+  @media (min-width: 48rem) {
+    .nivel { display: grid; grid-template-columns: 17rem 1fr; gap: 3rem; }
+    .herramienta:first-child { border-top: 0; padding-top: 0; }
+    dl { margin: 0; } dt:first-child { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Por dónde empezar con el software libre</h1>
+  <p class="intro">Ocho herramientas que puedes usar gratis, ordenadas por lo que cuesta ponerlas en marcha. Empieza por arriba y baja solo cuando lo necesites.</p>
+
+  <!-- ✏️ TU PRIMER CAMBIO: edita el texto que hay entre <p> y </p> -->
+  <aside class="nota">
+    <h2>Mi nota</h2>
+    <p>Estoy aprendiendo a usar GitHub y esta es mi primera web.</p>
+  </aside>
+  <!-- FIN DE TU PRIMER CAMBIO -->
+
+  <section class="nivel">
+    <header><h2>Con tu ordenador</h2><p>Instalas un programa y pruebas. Si algo sale mal, lo desinstalas.</p></header>
+    <div>
+      <article class="herramienta">
+        <h3><a href="https://github.com/ollama/ollama">Ollama</a></h3>
+        <p>Ejecuta modelos de IA en tu propio ordenador. Los modelos pequeños van bien en equipos normales; los grandes piden mucha memoria.</p>
+        <p class="licencia">Licencia MIT. Cada modelo tiene además la suya.</p>
+      </article>
+      <article class="herramienta">
+        <h3><a href="https://github.com/gohugoio/hugo">Hugo</a></h3>
+        <p>Convierte textos sencillos en una web completa y rápida. Se maneja escribiendo órdenes en la terminal.</p>
+        <p class="licencia">Licencia Apache-2.0</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nivel">
+    <header><h2>Con Docker</h2><p>Docker arranca programas ya preparados, sin instalar cada pieza a mano.</p></header>
+    <div>
+      <article class="herramienta">
+        <h3><a href="https://github.com/louislam/uptime-kuma">Uptime Kuma</a></h3>
+        <p>Vigila tus webs y te avisa si dejan de funcionar. Es un buen primer proyecto con Docker.</p>
+        <p class="licencia">Licencia MIT</p>
+      </article>
+      <article class="herramienta">
+        <h3><a href="https://github.com/simstudioai/sim">Sim</a></h3>
+        <p>Automatiza tareas conectando aplicaciones y agentes de IA.</p>
+        <p class="licencia">Licencia Apache-2.0</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nivel">
+    <header><h2>Con un servidor</h2><p>Necesitas un ordenador encendido siempre en internet. Suele tener un coste mensual y hay que mantenerlo.</p></header>
+    <div>
+      <article class="herramienta">
+        <h3><a href="https://github.com/coollabsio/coolify">Coolify</a></h3>
+        <p>Un panel para publicar webs y aplicaciones en tu servidor. Si vas a tener varias, empieza por este.</p>
+        <p class="licencia">Licencia Apache-2.0</p>
+      </article>
+      <article class="herramienta">
+        <h3><a href="https://github.com/TryGhost/Ghost">Ghost</a></h3>
+        <p>Blog, boletín por correo y suscripciones de pago en un mismo sitio.</p>
+        <p class="licencia">Licencia MIT</p>
+      </article>
+      <article class="herramienta">
+        <h3><a href="https://github.com/bagisto/bagisto">Bagisto</a></h3>
+        <p>Tienda online con panel de administración. Está hecha con PHP y Laravel.</p>
+        <p class="licencia">Licencia MIT</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nivel">
+    <header><h2>Sabiendo programar</h2><p>Te da las piezas y tú construyes el resto.</p></header>
+    <div>
+      <article class="herramienta">
+        <h3><a href="https://github.com/saleor/saleor">Saleor</a></h3>
+        <p>El motor de una tienda a medida. Gestiona productos y pedidos, pero la tienda que ve el cliente la creas tú.</p>
+        <p class="licencia">Licencia BSD-3</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nivel">
+    <header><h2>Palabras que verás mucho</h2></header>
+    <dl>
+      <dt>Repositorio</dt><dd>La carpeta de un proyecto, con el historial de todos sus cambios.</dd>
+      <dt>Commit</dt><dd>Un cambio guardado, con una frase que explica qué has hecho.</dd>
+      <dt>Licencia</dt><dd>Lo que el autor te permite hacer con su código. Las de esta guía permiten usarlo en un negocio si conservas el aviso de copyright.</dd>
+      <dt>Terminal</dt><dd>La ventana donde le das órdenes al ordenador escribiendo.</dd>
+      <dt>GitHub Pages</dt><dd>El servicio de GitHub que publica una web a partir de un repositorio.</dd>
+    </dl>
+  </section>
+</main>
+<footer><p>Licencias consultadas en GitHub en diciembre de 2026. Compruébalas antes de usar una herramienta en un negocio.</p></footer>
+</body>
+</html>
